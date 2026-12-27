@@ -40,18 +40,18 @@ services:
         value: none
       - key: CORS_ORIGINS
         value: '["https://localhost"]'
+      - key: OSRM_BASE_URL
+        value: https://routing.openstreetmap.de/routed-foot
       - key: REDIS_URL
         fromService:
           type: keyvalue
           name: akilli-gezi-cache
           property: connectionString
-
   - type: keyvalue
     name: akilli-gezi-cache
     plan: free
     region: frankfurt
     ipAllowList: []
-
 databases:
   - name: akilli-gezi-db
     plan: free
