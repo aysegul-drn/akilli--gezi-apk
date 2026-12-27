@@ -1,0 +1,84 @@
+# Akıllı Gezi - Üretim benzeri ortam (Docker Compose override)
+# Kullanım:
+#   ./infra/nginx/tls/generate-dev-cert.sh
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml --profile proxy up -d --build
+#
+# Notlar:
+# - Tüm dış trafik yalnızca Nginx reverse proxy + ModSecurity WAF + TLS üzerinden geçer.
+# - Backend, Frontend, PostgreSQL, Redis ve MinIO portları dışarıya açılmaz.
+
+services:
+  postgres:
+    ports: !reset []
+    deploy:
+      resources:
+        limits:
+          cpus: "1.5"
+          memory: 1G
+
+  redis:
+    ports: !reset []
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 256M
+
+  minio:
+    ports: !reset []
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 512M
+
+  backend:
+    ports: !reset []
+    environment:
+      APP_ENV: production
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')\""]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 512M
+
+  celery-worker:
+    environment:
+      APP_ENV: production
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 512M
+
+  frontend:
+    ports: !reset []
+    environment:
+      NODE_ENV: production
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"fetch('http://127.0.0.1:3000').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))\""]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 512M
+
+  nginx:
+    ports:
+      - "80:8080"
+      - "443:8443"
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 256M

@@ -1,0 +1,43 @@
+# ---- Secret ve ortam dosyaları (asla commit edilmez) ----
+.env
+.env.*
+!.env.example
+
+# ---- Python / backend ----
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# ---- Node / frontend ----
+node_modules/
+.next/
+out/
+next-env.d.ts
+npm-debug.log*
+*.tsbuildinfo
+coverage/
+frontend/android/.gradle/
+frontend/android/local.properties
+frontend/android/app/build/
+frontend/android/build/
+
+# ---- Editör / işletim sistemi ----
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+!.vscode/extensions.json
+*.swp
+
+# ---- Yerel veri (Docker volume'ları proje dizininde tutulmaz) ----
+data/
+backups/
+infra/nginx/certs/*.pem
+infra/nginx/certs/*.key
+*.log

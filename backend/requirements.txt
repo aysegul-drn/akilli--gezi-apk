@@ -1,0 +1,24 @@
+# Çalışma zamanı bağımlılıkları (sürümler sabitlenmiştir)
+fastapi==0.115.14
+uvicorn[standard]==0.32.1
+pydantic==2.8.2
+pydantic-settings==2.4.0
+# Veritabanı (Faz 2): SQLAlchemy 2.0 async + asyncpg, Alembic migrasyonları, PostGIS tipleri
+sqlalchemy==2.0.59
+asyncpg==0.30.0
+alembic==1.13.3
+geoalchemy2==0.15.2
+# geoalchemy2 geometri <-> Python nesnesi dönüşümü (to_shape) için
+shapely==2.0.6
+# Pydantic EmailStr doğrulaması (RFC 5322) için
+email-validator==2.2.0
+# Kimlik doğrulama (Faz 3): Argon2id şifre hashleme, JWT, Redis (rate limiting, iptal listesi)
+argon2-cffi==23.1.0
+PyJWT==2.10.1
+redis==5.2.1
+# Rota motoru (Faz 4): OSRM'e asenkron HTTP çağrısı (zaman aşımlı)
+httpx==0.27.2
+# Sesli rehber üretimi (Faz 6): Celery kuyruğu, S3/MinIO depolama, Edge-TTS
+celery==5.4.0
+boto3==1.35.99
+edge-tts==6.1.19

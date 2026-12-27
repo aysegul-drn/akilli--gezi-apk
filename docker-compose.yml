@@ -1,0 +1,189 @@
+# Akıllı Gezi - geliştirme ortamı
+# Kullanım: cp .env.example .env  (değerleri doldurun)  ->  docker compose up --build
+#
+# Güvenlik notları:
+# - Secret'lar yalnızca .env dosyasından okunur; bu dosyada sabit secret yoktur.
+# - Veritabanı, Redis ve MinIO portları yalnızca 127.0.0.1'e bağlanır (dışarı açılmaz).
+# - Tüm uygulama konteynerleri imaj içinde non-root kullanıcıyla çalışır.
+
+name: akilli-gezi
+
+x-env-file: &env-file
+  env_file:
+    - path: .env
+      required: false
+
+services:
+  postgres:
+    image: postgis/postgis:16-3.4
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?POSTGRES_DB .env içinde tanımlanmalı}
+      POSTGRES_USER: ${POSTGRES_USER:?POSTGRES_USER .env içinde tanımlanmalı}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD .env içinde tanımlanmalı}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  redis:
+    image: redis:7.2-alpine
+    restart: unless-stopped
+    command: ["sh", "-c", "exec redis-server --requirepass \"$$REDIS_PASSWORD\" --appendonly yes"]
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?REDIS_PASSWORD .env içinde tanımlanmalı}
+    ports:
+      - "127.0.0.1:${REDIS_PORT:-6379}:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a \"$$REDIS_PASSWORD\" --no-auth-warning ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  minio:
+    # Resmi minio/minio imajı Docker Hub'dan kaldırıldı (2026-09) ve topluluk sürümü
+    # arşivlendi. Varsayılan olarak bakımı yapılan pgsty/silo kullanılır; değiştirmek için
+    # .env içinde MINIO_IMAGE tanımlayın.
+    image: ${MINIO_IMAGE:-pgsty/silo:RELEASE.2026-12-16T00-00-00Z}
+    restart: unless-stopped
+    command: ["server", "/data", "--console-address", ":9001"]
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?MINIO_ROOT_USER .env içinde tanımlanmalı}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?MINIO_ROOT_PASSWORD .env içinde tanımlanmalı}
+    ports:
+      - "127.0.0.1:${MINIO_API_PORT:-9000}:9000"
+      - "127.0.0.1:${MINIO_CONSOLE_PORT:-9001}:9001"
+    volumes:
+      - minio_data:/data
+
+  # --- Rota motoru (Faz 4) ---
+  # İsteğe bağlı: yalnızca "osrm" profili ile başlar. Profil kapalıyken rota uçları
+  # 503 "routing_unavailable" döner; uygulamanın geri kalanı çalışmaya devam eder.
+  #   docker compose --profile osrm up --build
+  # İlk çalıştırmada Türkiye OSM verisi indirilir ve bölge işlenir (birkaç dakika).
+  osrm-prepare:
+    image: ${OSRM_IMAGE:-osrm/osrm-backend:v5.27.1}
+    profiles: ["osrm"]
+    restart: "no"
+    entrypoint: ["bash", "/scripts/prepare.sh"]
+    volumes:
+      - ./infra/osrm/prepare.sh:/scripts/prepare.sh:ro
+      - osrm_data:/data
+
+  osrm:
+    image: ${OSRM_IMAGE:-osrm/osrm-backend:v5.27.1}
+    profiles: ["osrm"]
+    restart: unless-stopped
+    entrypoint: ["osrm-routed"]
+    command: ["--algorithm", "mld", "--port", "5000", "/data/istanbul.osrm"]
+    ports:
+      - "127.0.0.1:${OSRM_PORT:-5000}:5000"
+    volumes:
+      - osrm_data:/data:ro
+    depends_on:
+      osrm-prepare:
+        condition: service_completed_successfully
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    <<: *env-file
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+      # Konteyner içinden veritabanına servis adıyla ve konteyner portuyla bağlanılır
+      # (.env'deki POSTGRES_PORT, ana makinedeki host portudur).
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      S3_ENDPOINT_URL: http://minio:9000
+      # Profil "osrm" kapalıysa servis adı çözülemez; rota uçları 503 döner (kabul edilir).
+      OSRM_BASE_URL: http://osrm:5000
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      minio:
+        condition: service_started
+
+  celery-worker:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    command: ["celery", "-A", "app.workers.celery_app", "worker", "--loglevel=info"]
+    <<: *env-file
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      S3_ENDPOINT_URL: http://minio:9000
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      minio:
+        condition: service_started
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        # Tarayıcı API'ye doğrudan bağlanır; değer build sırasında gömülür.
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000}
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      backend:
+        condition: service_started
+
+  # --- Reverse Proxy + WAF + TLS (Faz 9) ---
+  # Kullanım:
+  #   ./infra/nginx/tls/generate-dev-cert.sh
+  #   docker compose --profile proxy up --build
+  nginx:
+    image: ${NGINX_IMAGE:-owasp/modsecurity-crs:nginx-alpine}
+    profiles: ["proxy"]
+    restart: unless-stopped
+    environment:
+      MODSEC_RULE_ENGINE: "On"
+      PARANOIA: "1"
+    ports:
+      - "127.0.0.1:${NGINX_HTTP_PORT:-8080}:8080"
+      - "127.0.0.1:${NGINX_HTTPS_PORT:-8443}:8443"
+    volumes:
+      - ./infra/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./infra/nginx/conf.d/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./infra/nginx/snippets:/etc/nginx/snippets:ro
+      - ./infra/nginx/modsecurity/modsecurity-override.conf:/etc/modsecurity.d/modsecurity-override.conf:ro
+      - ./infra/nginx/modsecurity/crs-custom-rules.conf:/etc/modsecurity.d/owasp-crs/rules/REQUEST-900-EXCLUSION-RULES-BEFORE-CRS.conf:ro
+      - ./infra/nginx/certs:/etc/nginx/certs:ro
+    depends_on:
+      backend:
+        condition: service_started
+      frontend:
+        condition: service_started
+
+volumes:
+  postgres_data:
+  redis_data:
+  minio_data:
+  osrm_data:
