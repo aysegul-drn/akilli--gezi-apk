@@ -3,7 +3,7 @@ import { spawnSync } from 'node:child_process';
 const apiUrl = process.env.MOBILE_API_URL ?? process.env.NEXT_PUBLIC_API_URL;
 if (!apiUrl) {
   console.error(
-    'MOBILE_API_URL gerekli. APK derlemeden önce HTTPS üzerinden erişilen FastAPI adresini ayarlayın.'
+    'MOBILE_API_URL gerekli. APK derlemeden önce HTTPS üzerinden erişilen FastAPI adresini ayarlayın.',
   );
   process.exit(1);
 }
@@ -21,7 +21,10 @@ if (!['http:', 'https:'].includes(parsedApiUrl.protocol)) {
   process.exit(1);
 }
 
-if (parsedApiUrl.protocol !== 'https:' && !['localhost', '127.0.0.1'].includes(parsedApiUrl.hostname)) {
+if (
+  parsedApiUrl.protocol !== 'https:' &&
+  !['localhost', '127.0.0.1'].includes(parsedApiUrl.hostname)
+) {
   console.error('Yayın APK’sı için MOBILE_API_URL HTTPS kullanmalı.');
   process.exit(1);
 }

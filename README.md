@@ -47,6 +47,19 @@ Android WebView API'ye `https://localhost` kaynağından bağlanır. Backend aya
 `CORS_ORIGINS` içine `https://localhost` ekleyin. API ayrı bir alan adındaysa oturum
 çerezleri için `COOKIE_SECURE=true` ve `COOKIE_SAMESITE=none` kullanın; API HTTPS olmalıdır.
 
+### Geçici ücretsiz backend denemesi (Render)
+
+Depo kökündeki `render.yaml`, FastAPI, PostgreSQL ve Redis uyumlu Key Value için ücretsiz
+deneme kaynaklarını tanımlar. Render panelinde **New → Blueprint** ile bu depoyu bağlayıp
+Blueprint'i oluşturun. Dağıtım bitince Render'ın verdiği `https://...onrender.com` API
+adresini GitHub deposunda `MOBILE_API_URL` değişkeni olarak ekleyip Android APK iş akışını
+çalıştırın.
+
+Bu yapı yalnızca deneme içindir: Render ücretsiz PostgreSQL veritabanı 30 gün sonra sona
+erer; ücretsiz Key Value verisi kalıcı değildir. Üretim veya saklanması gereken gerçek
+kullanıcı verisi için kullanmayın. Bu ücretsiz yapı OSRM motorunu ve S3 ses depolamasını
+kurmaz; rota hesaplama ve sesli rehber uçları harici servis gerektirir.
+
 Yerelde APK derlemek için Android Studio, Android SDK ve Java 21 gerekir. `frontend`
 klasöründe `MOBILE_API_URL` değerini ayarlayıp şu komutları çalıştırın:
 

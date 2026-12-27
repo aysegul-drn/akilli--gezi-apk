@@ -1,0 +1,62 @@
+services:
+  - type: web
+    name: akilli-gezi-api
+    runtime: docker
+    plan: free
+    region: frankfurt
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    dockerCommand: sh -c "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}"
+    healthCheckPath: /health
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: POSTGRES_HOST
+        fromDatabase:
+          name: akilli-gezi-db
+          property: host
+      - key: POSTGRES_PORT
+        fromDatabase:
+          name: akilli-gezi-db
+          property: port
+      - key: POSTGRES_DB
+        fromDatabase:
+          name: akilli-gezi-db
+          property: database
+      - key: POSTGRES_USER
+        fromDatabase:
+          name: akilli-gezi-db
+          property: user
+      - key: POSTGRES_PASSWORD
+        fromDatabase:
+          name: akilli-gezi-db
+          property: password
+      - key: JWT_SECRET
+        generateValue: true
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: COOKIE_SAMESITE
+        value: none
+      - key: CORS_ORIGINS
+        value: '["https://localhost"]'
+      - key: REDIS_URL
+        fromService:
+          type: keyvalue
+          name: akilli-gezi-cache
+          property: connectionString
+
+  - type: keyvalue
+    name: akilli-gezi-cache
+    plan: free
+    region: frankfurt
+    ipAllowList: []
+
+databases:
+  - name: akilli-gezi-db
+    plan: free
+    region: frankfurt
+    databaseName: akilli_gezi
+    user: akilli_gezi
+    postgresMajorVersion: "16"

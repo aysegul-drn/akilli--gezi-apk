@@ -40,6 +40,7 @@ class Settings(BaseSettings):
     redis_port: int = Field(default=6379, ge=1, le=65535)
     redis_db: int = Field(default=0, ge=0, le=15)
     redis_password: SecretStr = SecretStr("")
+    redis_connection_url: str | None = Field(default=None, validation_alias="REDIS_URL")
 
     # --- Kimlik doğrulama (Faz 3) ---
     jwt_secret: SecretStr = SecretStr("")
@@ -142,6 +143,8 @@ class Settings(BaseSettings):
     @property
     def redis_url(self) -> str:
         """Celery broker/backend için Redis bağlantı adresi."""
+        if self.redis_connection_url:
+            return self.redis_connection_url
         password = self.redis_password.get_secret_value()
         auth = f":{password}@" if password else ""
         return f"redis://{auth}{self.redis_host}:{self.redis_port}/{self.redis_db}"
