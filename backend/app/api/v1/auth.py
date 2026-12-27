@@ -42,14 +42,19 @@ def _apply_session(response: Response, result: AuthResult) -> None:
     _no_store(response)
 
 
-@router.get("/csrf", status_code=status.HTTP_204_NO_CONTENT)
-async def issue_csrf_token(request: Request) -> Response:
-    """İstemci, POST öncesi bu uçtan CSRF çerezini alır. Mevcut geçerli belirteç korunur."""
-    response = Response(status_code=status.HTTP_204_NO_CONTENT)
+@router.get("/csrf")
+async def issue_csrf_token(request: Request, response: Response) -> dict[str, str]:
+    """CSRF belirtecini çerez ve JSON yanıtıyla verir.
+
+    Capacitor uygulaması `https://localhost` kaynağında çalıştığı için API alan
+    adındaki çerezi JavaScript ile okuyamaz. JSON alanı aynı belirteci güvenli
+    şekilde X-CSRF-Token başlığına koymasını sağlar; sunucu yine çerez-başlık
+    eşleşmesini doğrular.
+    """
     token = request.cookies.get(CSRF_COOKIE_NAME) or new_csrf_token()
     set_csrf_cookie(response, token, get_settings())
     _no_store(response)
-    return response
+    return {"csrf_token": token}
 
 
 @router.post(
