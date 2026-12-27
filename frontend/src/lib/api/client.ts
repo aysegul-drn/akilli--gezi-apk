@@ -37,11 +37,19 @@ function readCookie(name: string): string | null {
 async function ensureCsrfToken(): Promise<string> {
   const existing = readCookie(CSRF_COOKIE_NAME);
   if (existing) return existing;
-  // Sunucu CSRF çerezini ayarlar; bu uç GET olduğu için CSRF başlığı gerektirmez.
-  await apiRequest('/api/v1/auth/csrf');
-  const fresh = readCookie(CSRF_COOKIE_NAME);
-  if (!fresh) throw new ApiError(0, 'csrf_failed');
-  return fresh;
+
+  // Mobil WebView API alan adının çerezini okuyamaz; sunucu belirteci JSON'da da verir.
+  const payload = await apiRequest('/api/v1/auth/csrf');
+  if (
+    typeof payload !== 'object' ||
+    payload === null ||
+    !('csrf_token' in payload) ||
+    typeof payload.csrf_token !== 'string' ||
+    !payload.csrf_token
+  ) {
+    throw new ApiError(0, 'csrf_failed');
+  }
+  return payload.csrf_token;
 }
 
 function extractErrorCode(payload: unknown): string {
