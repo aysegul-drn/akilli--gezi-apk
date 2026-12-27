@@ -1,37 +1,30 @@
 name: Android APK
-
 on:
   workflow_dispatch:
-
 permissions:
   contents: read
-
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - name: Kaynak kodu al
         uses: actions/checkout@v7
-
       - name: Java 21 kur
         uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '21'
-
       - name: Node.js kur
         uses: actions/setup-node@v7
         with:
           node-version: '24'
           cache: npm
           cache-dependency-path: frontend/package-lock.json
-
       - name: Android SDK kur
         uses: android-actions/setup-android@v4
         with:
           accept-android-sdk-licenses: true
           packages: platforms;android-36 build-tools;36.0.0
-
       - name: API adresini doğrula
         env:
           MOBILE_API_URL: ${{ vars.MOBILE_API_URL }}
@@ -40,25 +33,20 @@ jobs:
             echo "GitHub repo Settings > Secrets and variables > Actions > Variables bölümünde MOBILE_API_URL tanımlayın."
             exit 1
           fi
-
       - name: Web bağımlılıklarını kur
         working-directory: frontend
         run: npm ci
-
       - name: Android web uygulamasını derle
         working-directory: frontend
         env:
           MOBILE_API_URL: ${{ vars.MOBILE_API_URL }}
         run: npm run mobile:build
-
       - name: Android projesini eşitle
         working-directory: frontend
         run: npx cap sync android
-
       - name: İndirilebilir APK oluştur
         working-directory: frontend/android
-        run: ./gradlew --no-daemon assembleDebug
-
+        run: bash ./gradlew --no-daemon assembleDebug
       - name: APK artifact olarak yayınla
         uses: actions/upload-artifact@v6
         with:
