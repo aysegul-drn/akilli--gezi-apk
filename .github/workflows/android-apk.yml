@@ -29,6 +29,7 @@ jobs:
       - name: Android SDK kur
         uses: android-actions/setup-android@v4
         with:
+          accept-android-sdk-licenses: true
           packages: platforms;android-37 build-tools;37.0.0
 
       - name: API adresini doğrula
