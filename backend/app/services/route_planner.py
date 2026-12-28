@@ -1,6 +1,6 @@
 """Rota planlama: OSRM çağrısı + Redis önbelleği.
 
-Önbellek kuralları (bkz. docs/faz-4.md):
+Önbellek kuralları (bkz. docs/phases/faz-4.md):
 - Anahtar: `route:plan:<sürüm>:foot:<sha256(normalize(noktalar))>`. Koordinatlar 6 ondalığa
   (~0,1 m) yuvarlanır; böylece kayan nokta gürültüsü farklı anahtar üretmez.
 - TTL: `route_cache_ttl_seconds`. Yalnızca başarılı OSRM yanıtları yazılır.

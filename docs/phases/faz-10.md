@@ -1,7 +1,7 @@
 # Faz 10: Test, Performans, Yayın ve Dokümantasyon
 
-**Durum:** [x] Tamamlandı  
-**Önceki faz:** faz-9.md  
+**Durum:** [x] Tamamlandı
+**Önceki faz:** faz-9.md
 **Sonraki faz:** -
 
 ## Hedef

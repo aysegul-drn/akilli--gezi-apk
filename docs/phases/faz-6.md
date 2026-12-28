@@ -1,7 +1,7 @@
 # Faz 6: Sesli Rehber Üretimi (TTS, Celery, MinIO/S3)
 
-**Durum:** [x] Tamamlandı  
-**Önceki faz:** faz-5.md  
+**Durum:** [x] Tamamlandı
+**Önceki faz:** faz-5.md
 **Sonraki faz:** faz-7.md
 
 ## Hedef

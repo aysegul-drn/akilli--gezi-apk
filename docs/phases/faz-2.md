@@ -1,7 +1,7 @@
 # Faz 2: Veritabanı: PostgreSQL + PostGIS, Şema ve İndeksler
 
-**Durum:** [~] Kod yazıldı ve yerelde doğrulandı; PR açılması ve CI doğrulaması bekliyor  
-**Önceki faz:** faz-1.md  
+**Durum:** [~] Kod yazıldı ve yerelde doğrulandı; GitHub Actions CI doğrulaması bekliyor
+**Önceki faz:** faz-1.md
 **Sonraki faz:** faz-3.md
 
 ## Hedef
@@ -45,7 +45,6 @@ Execution Time: 7.251 ms
 - **Okuma uçları yok:** Bu fazda HTTP uçları eklenmedi; rota/POI uçları Faz 4 ve 5'te eklenecek. Repository ve servis katmanı hazır ve entegrasyon testleriyle doğrulandı.
 - **Çok dil:** Yalnızca POI metinleri `poi_translations` tablosunda dil bazlıdır (`tr`, `en`). Rota ve durak adları tek dildir.
 - **Ses dosyaları:** `audio_guides` tablosu şemada hazır; dosya üretimi ve MinIO anahtarları Faz 6'da doldurulacak.
-- **Dosya konumu:** Bu dosya `docs/` altında, ancak `ROADMAP.md` faz dosyalarını `roadmap/` altında gösteriyor. Tutarlılık için birini seçin (Faz 1'de de not edilmişti).
 
 ## Bu Fazda 4 İlke Kontrolü
 - **Güvenlik:** Tüm sorgular ORM / parametreli (`text()` içinde yalnızca bağlı parametreler); veritabanı şifresi `SecretStr` ile okunur ve URL'de maskelenir; yanıt şemaları hassas alan içermez; e-posta `EmailStr` ile doğrulanır ve küçük harfe çevrilir.
@@ -55,6 +54,6 @@ Execution Time: 7.251 ms
 
 ## Faz Bitiş Adımları
 - [x] Branch: `faz-2-veritabani` oluşturuldu ve değişiklikler commit'lendi
-- [ ] PR açıldı ve birleştirildi (CI yeşil olmalı)
+- [ ] GitHub Actions CI doğrulaması yeşil sonuç verir
 - [x] Bu dosyadaki tüm kutular işaretlendi (PR adımı hariç)
 - [x] `ROADMAP.md` özet tablosu güncellendi

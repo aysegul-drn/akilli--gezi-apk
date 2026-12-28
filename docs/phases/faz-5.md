@@ -1,7 +1,7 @@
 # Faz 5: Koridor POI Servisi (`ST_DWithin`)
 
-**Durum:** [~] Kod yazıldı; backend birim testleri, lint, typecheck, format ve frontend build geçti. PostGIS entegrasyon testi, tarayıcı testi ve performans ölçümü PR'da (CI) veya yerelde yapılmalı  
-**Önceki faz:** faz-4.md  
+**Durum:** [~] Kod yazıldı; backend birim testleri, lint, typecheck, format ve frontend build geçti. PostGIS entegrasyon testi, tarayıcı testi ve performans ölçümü PR'da (CI) veya yerelde yapılmalı
+**Önceki faz:** faz-4.md
 **Sonraki faz:** faz-6.md
 
 ## Hedef
@@ -63,7 +63,6 @@ Rota koridoru içindeki POI'leri milisaniyeler içinde listelemek.
 - **Kayıt sonrası görünüm:** POI'ler, rota kaydedildikten sonra gösterilir (kaydedilmemiş önizlemede rota kimliği yoktur).
 - **Mesafe seçenekleri:** 100 m, 300 m, 1 km (arayüz); API 10–2000 m kabul eder.
 - **Harita işaretçileri etkileşimsizdir;** klavye erişimi rota boyunca sıralı listede sağlanır.
-- **Dosya konumu:** `ROADMAP.md` faz dosyalarını `roadmap/` altında gösteriyor, bu dosya `docs/` altında. Tutarlılık için birini seçin (Faz 1'de de not edilmişti).
 
 ## Bu Fazda 4 İlke Kontrolü
 - **Güvenlik:** Giriş ve sahiplik kontrolü (404), Pydantic girdi sınırları, hız sınırı, `no-store`, kullanıcı girdisi yok (ad ve açıklama veritabanından okunur), SQL parametreli (SQLAlchemy ifadeleri).
@@ -73,6 +72,6 @@ Rota koridoru içindeki POI'leri milisaniyeler içinde listelemek.
 
 ## Faz Bitiş Adımları
 - [x] Branch: `faz-5-koridor-poi` oluşturuldu ve değişiklikler commit'lendi
-- [ ] PR açıldı ve birleştirildi (CI yeşil olmalı; PostGIS entegrasyon testi ve performans ölçümü doğrulanmalı)
+- [ ] GitHub Actions CI yeşil sonuç verir; PostGIS entegrasyon testi ve performans ölçümü doğrulanır
 - [ ] Bu dosyadaki tüm kutular işaretlendi (ölçüm, PR ve tarayıcı kabul kriterleri açık)
 - [ ] `ROADMAP.md` özet tablosu güncellendi

@@ -1,7 +1,7 @@
 # Faz 7: Audio Player ve HTTP Range Streaming
 
-**Durum:** [x] Tamamlandı  
-**Önceki faz:** faz-6.md  
+**Durum:** [x] Tamamlandı
+**Önceki faz:** faz-6.md
 **Sonraki faz:** faz-8.md
 
 ## Hedef

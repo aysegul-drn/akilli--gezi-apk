@@ -1,7 +1,7 @@
 # Faz 8: Harici Entegrasyonlar: Otel, Araç Kiralama, GTFS/İETT
 
-**Durum:** [x] Tamamlandı  
-**Önceki faz:** faz-7.md  
+**Durum:** [x] Tamamlandı
+**Önceki faz:** faz-7.md
 **Sonraki faz:** faz-9.md
 
 ## Hedef

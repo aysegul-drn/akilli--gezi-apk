@@ -1,7 +1,7 @@
 # Faz 9: Güvenlik Sertleştirme (Nginx, WAF, CSP, TLS)
 
-**Durum:** [x] Tamamlandı  
-**Önceki faz:** faz-8.md  
+**Durum:** [x] Tamamlandı
+**Önceki faz:** faz-8.md
 **Sonraki faz:** faz-10.md
 
 ## Hedef

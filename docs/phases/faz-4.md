@@ -1,7 +1,7 @@
 # Faz 4: Harita ve Rota Motoru (OSRM)
 
-**Durum:** [~] Kod yazıldı; birim testleri ve frontend doğrulaması geçti. Docker/OSRM uçtan uca ve PostGIS entegrasyon testi PR'da (CI) doğrulanmalı  
-**Önceki faz:** faz-3.md  
+**Durum:** [~] Kod yazıldı; birim testleri ve frontend doğrulaması geçti. Docker/OSRM uçtan uca ve PostGIS entegrasyon testi PR'da (CI) doğrulanmalı
+**Önceki faz:** faz-3.md
 **Sonraki faz:** faz-5.md
 
 ## Hedef
@@ -54,7 +54,6 @@
 - **Giriş sonrası durum:** Giriş yapmamış kullanıcı rota kaydetmek için giriş sayfasına gider; hesaplanan rota sayfa geçişiyle kaybolur. Bu kabul edilmiştir; taslak saklama sonraki bir iyileştirmedir.
 - **Hata kodları:** `route_not_found` (422) ve `routing_unavailable` (503) istemciye kararlı kodlarla döner; OSRM iç yanıtı sızdırılmaz.
 - **Okuma uçları:** `GET /api/v1/routes` ve `GET /api/v1/routes/{id}` için servis metotları hazır, uç eklenmedi (kullanıcıya özel rota listesi Faz 5 / hesap kapsamında).
-- **Dosya konumu:** Bu dosya `docs/` altında, ancak `ROADMAP.md` faz dosyalarını `roadmap/` altında gösteriyor. Tutarlılık için birini seçin (Faz 1'de de not edilmişti).
 
 ## Bu Fazda 4 İlke Kontrolü
 - **Güvenlik:** Koordinat aralığı ve nokta sayısı sınırı (Pydantic); CSRF her POST'ta; kayıt için giriş; geometri sunucuda yeniden hesaplanır; OSRM çağrısı zaman aşımlı (varsayılan 5 sn, bağlantı 2 sn); hata ayrıntısı sızdırılmaz; isim alanları sanitize edilir; yanıtlar `no-store`; OSRM `osrm_base_url` yalnızca yapılandırmadan okunur (kullanıcı girdisi değil).
@@ -64,6 +63,6 @@
 
 ## Faz Bitiş Adımları
 - [x] Branch: `faz-4-harita-rota` oluşturuldu ve değişiklikler commit'lendi
-- [ ] PR açıldı ve birleştirildi (CI yeşil olmalı; Docker/OSRM ve PostGIS entegrasyonu doğrulanmalı)
+- [ ] GitHub Actions CI yeşil sonuç verir; Docker/OSRM ve PostGIS entegrasyonu doğrulanır
 - [x] Bu dosyadaki tüm kutular işaretlendi (PR adımı ve uçtan uca kabul kriteri hariç)
 - [x] `ROADMAP.md` özet tablosu güncellendi

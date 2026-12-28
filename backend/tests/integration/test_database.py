@@ -173,7 +173,7 @@ def test_spatial_queries_use_gist_index(db_url: URL) -> None:
 
     Küçük veri setinde planlayıcı seq scan seçebilir; bu nedenle bu testte seq scan
     yasaklanarak indeksin kullanılabilir olduğu kanıtlanır. Gerçek veri hacmindeki
-    plan için bkz. docs/faz-2.md.
+    plan için bkz. docs/phases/faz-2.md.
     """
 
     async def explain(url: URL) -> str:

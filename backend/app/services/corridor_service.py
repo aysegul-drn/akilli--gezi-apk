@@ -1,6 +1,6 @@
 """Rota koridoru POI servisi: sahiplik kontrolü, `ST_DWithin` sorgusu ve Redis önbelleği.
 
-Kurallar (bkz. docs/faz-5.md):
+Kurallar (bkz. docs/phases/faz-5.md):
 - Sahiplik her istekte veritabanında doğrulanır; rota yoksa veya başkasına aitse 404 döner
   (rota varlığı sızdırılmaz). Önbellek bu kontrolü atlamaz.
 - Anahtar: `poi:corridor:<sürüm>:<rota_id>:<mesafe>:<kategoriler|all>:<dil>:<limit>:<offset>`.

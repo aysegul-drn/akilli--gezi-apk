@@ -1,7 +1,7 @@
 # Faz 3: Kimlik Doğrulama ve Oturum Güvenliği
 
-**Durum:** [~] Kod yazıldı ve yerelde doğrulandı; PR açılması ve CI doğrulaması bekliyor  
-**Önceki faz:** faz-2.md  
+**Durum:** [~] Kod yazıldı ve yerelde doğrulandı; GitHub Actions CI doğrulaması bekliyor
+**Önceki faz:** faz-2.md
 **Sonraki faz:** faz-4.md
 
 ## Hedef
@@ -40,7 +40,6 @@ Güvenli kayıt, giriş ve oturum yönetimini kurmak.
 - **Mevcut kullanıcılar:** Migrasyon 0002, `password_hash` için geçici boş varsayılan kullanır; bu hash hiçbir şifreyle eşleşmez, yani eski kullanıcılar yeniden kayıt olmalıdır. Seed verisinde kullanıcı yoktur.
 - **Üretim güvenliği:** `APP_ENV=production` iken `JWT_SECRET` en az 32 karakter olmalı, `change-me` ile başlamamalı ve `COOKIE_SECURE=true` olmalıdır; aksi halde uygulama başlamaz.
 - **Koyu tema:** Değerlendirildi; Faz 3'te yalnızca açık tema uygulandı. Hata metni (`earth` üzerine krem) için kontrast hesabı yaklaşık 5.4:1 (WCAG AA metin eşiği 4.5:1); tam bir kontrast denetimi Faz 10'da yapılmalı.
-- **Dosya konumu:** Bu dosya `docs/` altında, ancak `ROADMAP.md` faz dosyalarını `roadmap/` altında gösteriyor. Tutarlılık için birini seçin (Faz 1'de de not edilmişti).
 
 ## Bu Fazda 4 İlke Kontrolü
 - **Güvenlik:** OWASP A01/A02/A07 odaklı: Argon2id (OWASP parametreleri, bellek 64 MiB); JWT HS256, `typ`/`exp`/`jti` doğrulaması, `alg=none` reddi; CSRF double-submit; hesap numaralandırma önleme (zamanlama dahil, sahte Argon2 doğrulaması); genel hata kodları; şifre yanıtlarda ve 422 hatalarında yankılanmaz; `Cache-Control: no-store`; CORS yalnızca açık kaynak listesi ile.
@@ -50,6 +49,6 @@ Güvenli kayıt, giriş ve oturum yönetimini kurmak.
 
 ## Faz Bitiş Adımları
 - [x] Branch: `faz-3-kimlik-dogrulama` oluşturuldu ve değişiklikler commit'lendi
-- [ ] PR açıldı ve birleştirildi (CI yeşil olmalı)
+- [ ] GitHub Actions CI doğrulaması yeşil sonuç verir
 - [x] Bu dosyadaki tüm kutular işaretlendi (PR adımı hariç)
 - [x] `ROADMAP.md` özet tablosu güncellendi

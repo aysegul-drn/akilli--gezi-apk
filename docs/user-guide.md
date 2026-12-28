@@ -1,30 +1,77 @@
-# Kullanıcı Kılavuzu
+# Akıllı Gezi Kullanıcı Kılavuzu
 
-Akıllı Gezi ve Sesli Rehber Platformu, yolculuk rotanızı planlamanıza, rota koridorunuzdaki tarihi ve doğal noktaları keşfetmenize ve bu noktalar için yapay zeka destekli sesli rehberler dinlemenize olanak tanır.
+Akıllı Gezi; Türkiye haritasında il ve ilçe keşfetmek, duraklardan gezi listesi oluşturmak ve rota planlamak için web ve Android’de kullanılabilir. İnternet, harita altlığı ve çevrim içi servisler için gereklidir.
 
-## 1. Hesap Oluşturma ve Giriş
-1. `/kayit` sayfasından e-posta adresiniz ve güçlü bir şifre ile kayıt olun (şifre gücü göstergesi anlık geri bildirim verir).
-2. `/giris` sayfasından oturum açın. Oturumunuz güvenli `HttpOnly` çerezlerle korunur.
+> **Demo bilgisi:** Bazı ilgi noktası, otel ve araç kiralama kartları örnek veri içerebilir. Kart görünmesi güncel fiyat, müsaitlik veya kesinleşmiş rezervasyon anlamına gelmez. Rota, giriş ve ses özelliklerinin erişilebilirliği sunucu yapılandırmasına bağlıdır.
 
-## 2. Rota Planlama (`/rota`)
-1. Harita üzerinde başlangıç, ara durak ve bitiş noktalarını seçin veya koordinat/adres girin.
-2. **Rota Hesapla** düğmesine tıklayın; OSRM motoru mesafe, süre ve güzergâh çizgisini haritada gösterir.
-3. İsterseniz rotanıza bir ad verip kaydedebilirsiniz.
+## 1. Hesap oluşturma ve giriş
 
-## 3. Koridor POI Keşfi
-1. Rota oluşturulduktan sonra **Koridor Paneli** otomatik olarak güzergâh çevresindeki tarihi, kültürel ve doğal noktaları listeler.
-2. Koridor yarıçapını (metre) ve kategori filtrelerini değiştirerek sonuçları anlık daraltabilirsiniz.
+1. **Hesap oluştur** ekranında adınızı ve e-posta adresinizi girin. Telefon numarası isteğe bağlıdır.
+2. En az 8 karakterli, harf ve rakam içeren parola belirleyip tekrar yazın.
+3. Sonraki kullanımlarda kayıtlı e-posta adresiniz ve parolanızla **Giriş yap** ekranını kullanın.
 
-## 4. Sesli Rehber Üretimi ve Dinleme
-1. Herhangi bir POI kartında **Sesli Rehber Oluştur** seçeneğini kullanın; durum rozeti (`Bekliyor` → `Hazırlanıyor` → `Hazır`) anlık güncellenir.
-2. Hazır olan rehberi **Ses Oynatıcı** ile dinleyin:
-   - Oynat / Duraklat, 10 saniye ileri-geri sarma
-   - Oynatma hızı seçimi (`0.75x`, `1x`, `1.25x`, `1.5x`, `2x`)
-   - Kaldığınız saniye tarayıcıda otomatik hatırlanır; düşük bant genişliğinde buffering göstergesi ve HTTP Range (206) ile kesintide kaldığı yerden devam eder.
+Parolanızı kimseyle paylaşmayın. Giriş veya kayıt sırasında oturum doğrulanamıyorsa interneti kontrol edip sayfayı yenileyin. Hata devam ederse hizmet sunucusu geçici olarak erişilemiyor olabilir.
 
-## 5. Çevredeki Hizmetler (Otel, Araç Kiralama, Toplu Taşıma)
-- Rota veya POI seçtiğinizde çevredeki otel, araç kiralama ve GTFS/İETT toplu taşıma seçenekleri birleşik panelde listelenir.
+## 2. Türkiye haritasında yer seçme
 
-## 6. Erişilebilirlik ve Dil Desteği
-- Tüm ekranlar klavye ile tam kullanılabilir (`Tab`, `Enter`, `Space`, `Esc`) ve ekran okuyucular için ARIA etiketlerine sahiptir.
-- Türkçe ve İngilizce dil desteği tüm arayüz metinlerinde i18n üzerinden sunulur.
+1. Ana ekrandaki haritayı kaydırıp yakınlaştırın; il sınırları içinden bir ile dokunun.
+2. İlçe seçimi alanından bir ilçe seçin.
+3. Gösterilen durak ve ilgi noktası kartlarını inceleyin. Bir durağı listenize almak için **Rotaya Ekle** seçeneğine dokunun.
+
+Harita il sınırlarını uygulamadaki coğrafi veriden çizer. Harita altlığı ve bazı içerikler internet bağlantısı gerektirebilir.
+
+## 3. Konum izni
+
+**Konumumu Kullan** seçeneği cihazın konum iznini isteyebilir. İzin, bulunduğunuz yeri belirlemek ve yakın durakları sıralamak için kullanılır. İzin vermeden de il ve ilçe seçerek devam edebilirsiniz.
+
+Android’de izinleri **Ayarlar → Uygulamalar → Akıllı Gezi → İzinler → Konum** bölümünden değiştirebilirsiniz. Menü adları telefon modeline göre farklı olabilir.
+
+## 4. Gezi listesi
+
+1. İlgi noktası, konaklama veya ulaşım kartlarında **Rotaya Ekle** seçeneğini kullanın.
+2. **Rotam** panelini açıp listenizi gözden geçirin; gerekirse durakları kaldırın.
+3. **Sıralı Rotayı Başlat** seçeneğiyle sıradaki durağı takip edin.
+4. Konum izni açıksa **Konuma Göre Sırala** seçeneğini kullanabilirsiniz.
+5. Yeni geziye başlamak için **Rotayı Temizle** seçeneğini kullanın.
+
+Hazır rota kartı görünüyorsa rotayı yüklemeden önce başlangıç, varış ve durakları kontrol edin.
+
+## 5. Haritadan rota oluşturma
+
+1. **Rota planla** ekranını açın.
+2. Haritada başlangıç ve varış noktalarına dokunun. En az iki nokta gerekir; isterseniz araya durak ekleyin.
+3. **Rotayı çiz** düğmesine dokunun. Başarılı hesaplamada güzergâh, mesafe ve süre özeti görünür.
+4. İsterseniz rota adı girip **Rotayı kaydet** seçeneğini kullanın. Kaydetmek için giriş yapmış olmanız gerekir.
+5. Sunuluyorsa rota çevresindeki durakları ve hizmet kartlarını inceleyin.
+
+Rota oluşmazsa en az iki geçerli nokta bulunduğunu ve internet bağlantısını kontrol edin. Servis geçici olarak kapalıysa birkaç dakika sonra tekrar deneyin.
+
+## 6. Otel, araç kiralama ve toplu taşıma
+
+Rota çevresinde sunulan otel, araç kiralama, toplu taşıma ve yeme içme kartlarını inceleyin. Kartta **Rezervasyon** bağlantısı varsa ilgili dış hizmete geçebilirsiniz. Rezervasyon ve ödemeyi tamamlamadan önce sağlayıcının kendi sayfasındaki fiyat ve koşulları doğrulayın.
+
+## 7. Sesli rehber
+
+Durak kartında sesli rehber seçeneği varsa rehberi açıp oynatın. Cihaz sesini ve tarayıcı sekmesinin sessizde olmadığını kontrol edin. Oynatıcıda sunuluyorsa duraklatma, ileri geri sarma ve hız ayarlarını kullanın.
+
+- Rehber henüz hazır değilse durum mesajını izleyip daha sonra tekrar deneyin.
+- Yakın durak bildirimi için konum izni gerekebilir.
+- Demo anlatımı cihazın veya tarayıcının metin okuma özelliğini kullanabilir; ses cihazlara göre değişebilir.
+
+## Sorun giderme
+
+| Sorun | Deneyin |
+|---|---|
+| Harita veya içerik yüklenmiyor | İnterneti kontrol edin, sayfayı yenileyin ve yeniden açın. |
+| Konum bulunamıyor | Cihaz konum servisinin ve uygulama/tarayıcı izninin açık olduğunu kontrol edin. İzin vermeden il seçimiyle devam edebilirsiniz. |
+| Rota oluşturulamıyor | En az iki nokta ekleyin. Noktaları kontrol edip tekrar deneyin; rota servisi geçici olarak erişilemiyor olabilir. |
+| Oturum doğrulanmıyor | E-posta ve parolanızı kontrol edin, sayfayı yenileyin. Ağ veya sunucu sorunu sürüyorsa sonra tekrar deneyin. |
+| Ses gelmiyor | Cihaz sesini açın, oynatıcıyı başlatın ve tarayıcı sekmesinin sessizde olmadığını kontrol edin. |
+| Tablet görünümü düzgün değil | Tarayıcı yakınlaştırmasını varsayılana döndürün, ekran yönünü değiştirin veya sayfayı yenileyin. |
+
+### Güvenli kullanım
+
+- Araç kullanırken ekrana bakarak işlem yapmayın; uygulamayı güvenli bir yerde yönetin.
+- Parolanızı yalnızca uygulamanın giriş ekranında kullanın.
+- Konum ve dış hizmet izinlerini vermeden önce ekrandaki açıklamaları okuyun.
+- İl sınırı verisi geoBoundaries ve OpenStreetMap katkıcılarına atıf içerir: [geoBoundaries](https://www.geoboundaries.org/), [OpenStreetMap katkıcıları](https://www.openstreetmap.org/copyright).

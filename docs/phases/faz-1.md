@@ -1,7 +1,7 @@
 # Faz 1: Proje İskeleti, Docker Compose ve CI/CD Temeli
 
-**Durum:** [~] Dosyalar oluşturuldu ve yerelde doğrulandı; Docker ve CI doğrulaması bekliyor  
-**Önceki faz:** -  
+**Durum:** [~] Dosyalar oluşturuldu ve yerelde doğrulandı; Docker ve CI doğrulaması bekliyor
+**Önceki faz:** -
 **Sonraki faz:** faz-2.md
 
 ## Hedef
@@ -19,7 +19,7 @@ Monorepo yapısını, konteyner altyapısını ve CI hattını kurmak.
 
 ## Kabul Kriterleri
 - [ ] `docker compose up` ile tüm servisler ayağa kalkar (Docker bu makinede kurulu değil; çalıştırılmadı)
-- [ ] CI hattı yeşil geçer (depo henüz GitHub'a gönderilmedi)
+- [ ] GitHub Actions CI hattı yeşil geçer (push sonrası doğrulanmalı)
 
 ### Yerel doğrulama (geçti)
 - Backend: `ruff check`, `black --check`, `pytest` (2 test) geçti; `uvicorn` ile `/health` 200 döndü
@@ -38,9 +38,8 @@ Monorepo yapısını, konteyner altyapısını ve CI hattını kurmak.
 
 ## Notlar ve Açık Kararlar
 - **MinIO imajı:** Resmi `minio/minio` Docker Hub'dan kaldırıldı ve topluluk sürümü arşivlendi. Varsayılan olarak `pgsty/silo` (topluluk fork'u) kullanılır; `.env` içindeki `MINIO_IMAGE` ile değiştirilebilir. Konteyner içinde `server` komutunun çalıştığı Docker ile doğrulanmalı.
-- **Dosya konumu:** Bu dosya `docs/` altında, ancak `ROADMAP.md` faz dosyalarını `roadmap/` altında gösteriyor. Tutarlılık için birini seçin.
 
 ## Faz Bitiş Adımları
-- [ ] Branch: `faz-1-...` PR açıldı ve birleştirildi (depo henüz git deposu değil)
+- [ ] GitHub Actions CI iş akışı yeşil sonuç verir
 - [ ] Bu dosyadaki tüm kutular işaretlendi (kabul kriterleri bekliyor)
 - [ ] `ROADMAP.md` özet tablosu güncellendi
